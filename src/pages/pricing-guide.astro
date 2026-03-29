@@ -14,11 +14,11 @@ const schema = {
 };
 
 const pricingData = [
-  { type: 'T霸（國道）', size: '18m × 6m', priceRange: 'TWD 60,000 – 200,000/月', notes: '國道主要幹線，車流量 10 萬+/日' },
-  { type: '大型牆面廣告', size: '10-15m × 6-10m', priceRange: 'TWD 30,000 – 150,000/月', notes: '市區主要幹道，人車流量大' },
-  { type: 'LED 電視牆', size: '4-8m × 3-5m', priceRange: 'TWD 20,000 – 200,000/月', notes: '可輪播多個廣告，動態展示' },
-  { type: '中型牆面廣告', size: '5-10m × 3-6m', priceRange: 'TWD 15,000 – 60,000/月', notes: '社區或商圈周邊' },
-  { type: '公車候車亭', size: '2m × 1.5m', priceRange: 'TWD 5,000 – 15,000/月', notes: '精準觸及通勤族' },
+  { type: 'T霸（國道）', size: '18m x 6m', priceRange: 'TWD 60,000 – 200,000/月', notes: '國道主要幹線，車流量 10 萬+/日' },
+  { type: '大型牆面廣告', size: '10-15m x 6-10m', priceRange: 'TWD 30,000 – 150,000/月', notes: '市區主要幹道，人車流量大' },
+  { type: 'LED 電視牆', size: '4-8m x 3-5m', priceRange: 'TWD 20,000 – 200,000/月', notes: '可輪播多個廣告，動態展示' },
+  { type: '中型牆面廣告', size: '5-10m x 3-6m', priceRange: 'TWD 15,000 – 60,000/月', notes: '社區或商圈周邊' },
+  { type: '公車候車亭', size: '2m x 1.5m', priceRange: 'TWD 5,000 – 15,000/月', notes: '精準觸及通勤族' },
   { type: '捷運站內燈箱', size: '依規格', priceRange: 'TWD 15,000 – 80,000/月', notes: '依站點人流量定價' },
 ];
 ---
@@ -31,20 +31,21 @@ const pricingData = [
 
   <article class="px-4 py-12">
     <div class="mx-auto max-w-3xl">
-      <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">2026 台灣戶外廣告看板費用完整指南</h1>
-      <p class="mt-2 text-sm text-gray-400">更新日期：2026-03-15</p>
-      <p class="mt-4 text-gray-600">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-500">Pricing Guide</p>
+      <h1 class="mt-3 font-display text-3xl tracking-wide text-white md:text-4xl">2026 台灣戶外廣告看板費用完整指南</h1>
+      <p class="mt-2 text-sm text-gray-600">更新日期：2026-03-15</p>
+      <p class="mt-4 text-gray-400 leading-relaxed">
         台灣戶外廣告（OOH）市場年增 17.9%，是所有媒體類型中成長最快的。本指南整理各類型看板的租金行情，幫助廣告主做出最佳預算決策。
       </p>
 
-      <div class="mt-8">
+      <div class="mt-8 rounded-lg border border-white/[0.06] bg-surface-800 p-6">
         <PricingCalculator client:visible />
       </div>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900">各類型看板費用一覽</h2>
-      <div class="mt-4 overflow-x-auto">
+      <h2 class="mt-12 font-display text-2xl tracking-wide text-white">各類型看板費用一覽</h2>
+      <div class="mt-6 overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+          <thead class="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
             <tr>
               <th class="px-4 py-3">類型</th>
               <th class="px-4 py-3">常見尺寸</th>
@@ -52,52 +53,52 @@ const pricingData = [
               <th class="px-4 py-3">說明</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-200">
+          <tbody class="divide-y divide-white/5">
             {pricingData.map(({ type, size, priceRange, notes }) => (
-              <tr class="hover:bg-gray-50">
-                <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">{type}</td>
-                <td class="px-4 py-3 text-gray-600">{size}</td>
-                <td class="whitespace-nowrap px-4 py-3 font-semibold text-primary-600">{priceRange}</td>
-                <td class="px-4 py-3 text-gray-500">{notes}</td>
+              <tr class="transition hover:bg-white/[0.02]">
+                <td class="whitespace-nowrap px-4 py-3.5 font-medium text-gray-200">{type}</td>
+                <td class="px-4 py-3.5 text-gray-400">{size}</td>
+                <td class="whitespace-nowrap px-4 py-3.5 font-semibold text-accent-400">{priceRange}</td>
+                <td class="px-4 py-3.5 text-gray-500">{notes}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900">影響價格的主要因素</h2>
-      <ul class="mt-4 space-y-3 text-gray-600">
-        <li class="flex gap-2"><span class="font-bold text-primary-600">1.</span> <strong>地點</strong>：台北信義區 vs 郊區可差 5-10 倍</li>
-        <li class="flex gap-2"><span class="font-bold text-primary-600">2.</span> <strong>尺寸</strong>：面積越大，單位成本通常越低</li>
-        <li class="flex gap-2"><span class="font-bold text-primary-600">3.</span> <strong>人車流量</strong>：日流量 10 萬+ 的國道段 vs 社區巷弄</li>
-        <li class="flex gap-2"><span class="font-bold text-primary-600">4.</span> <strong>合約長度</strong>：季租或年租通常有 10-20% 折扣</li>
-        <li class="flex gap-2"><span class="font-bold text-primary-600">5.</span> <strong>照明</strong>：有背光或 LED 的版位價格更高</li>
+      <h2 class="mt-12 font-display text-2xl tracking-wide text-white">影響價格的主要因素</h2>
+      <ul class="mt-6 space-y-4 text-gray-400">
+        <li class="flex gap-3"><span class="font-display text-lg text-accent-500">1</span> <div><strong class="text-gray-200">地點</strong> — 台北信義區 vs 郊區可差 5-10 倍</div></li>
+        <li class="flex gap-3"><span class="font-display text-lg text-accent-500">2</span> <div><strong class="text-gray-200">尺寸</strong> — 面積越大，單位成本通常越低</div></li>
+        <li class="flex gap-3"><span class="font-display text-lg text-accent-500">3</span> <div><strong class="text-gray-200">人車流量</strong> — 日流量 10 萬+ 的國道段 vs 社區巷弄</div></li>
+        <li class="flex gap-3"><span class="font-display text-lg text-accent-500">4</span> <div><strong class="text-gray-200">合約長度</strong> — 季租或年租通常有 10-20% 折扣</div></li>
+        <li class="flex gap-3"><span class="font-display text-lg text-accent-500">5</span> <div><strong class="text-gray-200">照明</strong> — 有背光或 LED 的版位價格更高</div></li>
       </ul>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900">戶外廣告 vs 數位廣告比較</h2>
-      <div class="mt-4 overflow-x-auto">
+      <h2 class="mt-12 font-display text-2xl tracking-wide text-white">戶外廣告 vs 數位廣告比較</h2>
+      <div class="mt-6 overflow-x-auto">
         <table class="w-full text-left text-sm">
-          <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+          <thead class="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
             <tr>
               <th class="px-4 py-3">比較項目</th>
               <th class="px-4 py-3">戶外廣告</th>
               <th class="px-4 py-3">Google/FB 廣告</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-200">
-            <tr><td class="px-4 py-3 font-medium">CPM</td><td class="px-4 py-3">TWD 30-150</td><td class="px-4 py-3">TWD 100-500</td></tr>
-            <tr><td class="px-4 py-3 font-medium">品牌記憶度</td><td class="px-4 py-3">高（實體存在感）</td><td class="px-4 py-3">中（容易被忽略）</td></tr>
-            <tr><td class="px-4 py-3 font-medium">受眾精準度</td><td class="px-4 py-3">地理精準</td><td class="px-4 py-3">興趣精準</td></tr>
-            <tr><td class="px-4 py-3 font-medium">最低預算</td><td class="px-4 py-3">TWD 5,000/月</td><td class="px-4 py-3">TWD 1,000/月</td></tr>
+          <tbody class="divide-y divide-white/5">
+            <tr><td class="px-4 py-3.5 font-medium text-gray-200">CPM</td><td class="px-4 py-3.5 text-accent-400">TWD 30-150</td><td class="px-4 py-3.5 text-gray-400">TWD 100-500</td></tr>
+            <tr><td class="px-4 py-3.5 font-medium text-gray-200">品牌記憶度</td><td class="px-4 py-3.5 text-accent-400">高（實體存在感）</td><td class="px-4 py-3.5 text-gray-400">中（容易被忽略）</td></tr>
+            <tr><td class="px-4 py-3.5 font-medium text-gray-200">受眾精準度</td><td class="px-4 py-3.5 text-gray-300">地理精準</td><td class="px-4 py-3.5 text-gray-300">興趣精準</td></tr>
+            <tr><td class="px-4 py-3.5 font-medium text-gray-200">最低預算</td><td class="px-4 py-3.5 text-gray-300">TWD 5,000/月</td><td class="px-4 py-3.5 text-gray-300">TWD 1,000/月</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="mt-10 rounded-lg bg-primary-50 p-6">
-        <h3 class="font-bold text-gray-900">需要幫助選擇合適的看板嗎？</h3>
-        <p class="mt-2 text-sm text-gray-600">瀏覽我們的版位資料庫，比較不同地點和類型的看板。</p>
-        <a href="/billboards/" class="mt-4 inline-block rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-primary-700">
-          瀏覽版位目錄 →
+      <div class="grain relative mt-12 overflow-hidden rounded-lg border border-accent-500/20 bg-accent-500/[0.05] p-8">
+        <h3 class="font-semibold text-white">需要幫助選擇合適的看板嗎？</h3>
+        <p class="mt-2 text-sm text-gray-400">瀏覽我們的版位資料庫，比較不同地點和類型的看板。</p>
+        <a href="/billboards/" class="mt-5 inline-block rounded bg-accent-500 px-6 py-2.5 text-sm font-semibold text-surface-950 transition-all hover:bg-accent-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)]">
+          瀏覽版位目錄
         </a>
       </div>
     </div>

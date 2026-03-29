@@ -11,42 +11,63 @@ import Footer from '../components/Footer.astro';
 
   <article class="px-4 py-12">
     <div class="mx-auto max-w-3xl">
-      <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">關於 AdBoard.tw</h1>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-500">About</p>
+      <h1 class="mt-3 font-display text-3xl tracking-wide text-white md:text-4xl">關於 AdBoard.tw</h1>
 
-      <div class="mt-6 space-y-4 text-gray-600">
+      <div class="mt-8 space-y-4 text-gray-400 leading-relaxed">
         <p>
-          AdBoard.tw 是台灣第一個專業的戶外廣告看板版位資料庫。我們的使命是<strong class="text-gray-900">讓戶外廣告資訊透明化</strong>。
+          AdBoard.tw 是台灣第一個專業的戶外廣告看板版位資料庫。我們的使命是<strong class="text-white">讓戶外廣告資訊透明化</strong>。
         </p>
         <p>
           過去，要找一面廣告看板，你需要打好幾通電話、等回覆、比較報價。我們相信這個過程可以更簡單。
         </p>
       </div>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900">給廣告主</h2>
-      <ul class="mt-4 space-y-2 text-gray-600">
-        <li>在地圖上瀏覽全台看板位置</li>
-        <li>查看價格區間，不用猜</li>
-        <li>一鍵詢價，快速聯繫看板主</li>
+      <h2 class="mt-12 font-display text-2xl tracking-wide text-white">給廣告主</h2>
+      <ul class="mt-5 space-y-3 text-gray-400">
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+          在地圖上瀏覽全台看板位置
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+          查看價格區間，不用猜
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+          一鍵詢價，快速聯繫看板主
+        </li>
       </ul>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900" id="contact">給看板主</h2>
-      <div class="mt-4 space-y-4 text-gray-600">
+      <h2 class="mt-12 font-display text-2xl tracking-wide text-white" id="contact">給看板主</h2>
+      <div class="mt-5 space-y-4 text-gray-400">
         <p>免費登錄你的版位，讓廣告主 24 小時都能找到你。</p>
-        <ul class="space-y-2">
-          <li>免費基礎 listing</li>
-          <li>SEO 優化，讓搜尋引擎找到你的版位</li>
-          <li>接收精準的廣告主詢價</li>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+            免費基礎 listing
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+            SEO 優化，讓搜尋引擎找到你的版位
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"></span>
+            接收精準的廣告主詢價
+          </li>
         </ul>
-        <p class="mt-4">
+        <p class="mt-6">
           想要登錄版位？請聯繫我們：<br />
-          <a href="mailto:hello@adboard.tw" class="font-medium text-primary-600 hover:text-primary-700">hello@adboard.tw</a>
+          <a href="mailto:hello@adboard.tw" class="font-medium text-accent-400 transition hover:text-accent-300">hello@adboard.tw</a>
         </p>
       </div>
 
-      <h2 class="mt-10 text-xl font-bold text-gray-900">免責聲明</h2>
-      <p class="mt-4 text-sm text-gray-500">
-        本站為第三方資訊平台，提供之版位資訊僅供參考。實際價格、規格及出租狀態以各業者公告為準。本站不對任何交易行為負責。
-      </p>
+      <div class="mt-12 border-t border-white/5 pt-8">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-600">免責聲明</h2>
+        <p class="mt-3 text-sm text-gray-600 leading-relaxed">
+          本站為第三方資訊平台，提供之版位資訊僅供參考。實際價格、規格及出租狀態以各業者公告為準。本站不對任何交易行為負責。
+        </p>
+      </div>
     </div>
   </article>
 

@@ -5,6 +5,12 @@ interface Props {
   billboardName: string;
 }
 
+const inputClass =
+  'mt-1 block w-full rounded border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-gray-200 outline-none transition placeholder:text-gray-600 focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30';
+
+const selectClass =
+  'mt-1 block w-full rounded border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-gray-200 outline-none transition focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30';
+
 export default function InquiryForm({ billboardId, billboardName }: Props) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -35,61 +41,40 @@ export default function InquiryForm({ billboardId, billboardName }: Props) {
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-green-200 bg-green-50 p-6 text-center">
-        <p className="text-lg font-semibold text-green-800">詢價已送出</p>
-        <p className="mt-2 text-sm text-green-600">我們會盡快將您的需求轉達給看板主。</p>
+      <div className="rounded border border-emerald-500/30 bg-emerald-500/10 p-6 text-center">
+        <p className="text-lg font-semibold text-emerald-400">詢價已送出</p>
+        <p className="mt-2 text-sm text-emerald-400/70">我們會盡快將您的需求轉達給看板主。</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-lg border border-gray-200 bg-white p-6">
-      <h3 className="text-lg font-semibold text-gray-900">詢價表單</h3>
+    <form onSubmit={handleSubmit}>
+      <h3 className="text-lg font-semibold text-white">詢價表單</h3>
       <p className="mt-1 text-sm text-gray-500">對「{billboardName}」有興趣？填寫以下表單，我們會將您的需求轉達給看板主。</p>
 
       <input type="hidden" name="_billboard_id" value={billboardId} />
       <input type="hidden" name="_billboard_name" value={billboardName} />
 
-      <div className="mt-4 space-y-4">
+      <div className="mt-5 space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700">姓名 / 公司名稱</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
+          <label htmlFor="name" className="block text-sm font-medium text-gray-400">姓名 / 公司名稱</label>
+          <input type="text" id="name" name="name" required className={inputClass} />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
+          <label htmlFor="email" className="block text-sm font-medium text-gray-400">Email</label>
+          <input type="email" id="email" name="email" required className={inputClass} />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-gray-700">電話（選填）</label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
+          <label htmlFor="phone" className="block text-sm font-medium text-gray-400">電話（選填）</label>
+          <input type="tel" id="phone" name="phone" className={inputClass} />
         </div>
 
         <div>
-          <label htmlFor="budget" className="block text-sm font-medium text-gray-700">預算範圍</label>
-          <select
-            id="budget"
-            name="budget"
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          >
+          <label htmlFor="budget" className="block text-sm font-medium text-gray-400">預算範圍</label>
+          <select id="budget" name="budget" className={selectClass}>
             <option value="">請選擇</option>
             <option value="under-30k">TWD 30,000 以下/月</option>
             <option value="30k-80k">TWD 30,000 – 80,000/月</option>
@@ -99,12 +84,8 @@ export default function InquiryForm({ billboardId, billboardName }: Props) {
         </div>
 
         <div>
-          <label htmlFor="duration" className="block text-sm font-medium text-gray-700">預計刊登時長</label>
-          <select
-            id="duration"
-            name="duration"
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          >
+          <label htmlFor="duration" className="block text-sm font-medium text-gray-400">預計刊登時長</label>
+          <select id="duration" name="duration" className={selectClass}>
             <option value="">請選擇</option>
             <option value="1month">1 個月</option>
             <option value="3months">3 個月</option>
@@ -114,20 +95,15 @@ export default function InquiryForm({ billboardId, billboardName }: Props) {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700">備註（選填）</label>
-          <textarea
-            id="message"
-            name="message"
-            rows={3}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
+          <label htmlFor="message" className="block text-sm font-medium text-gray-400">備註（選填）</label>
+          <textarea id="message" name="message" rows={3} className={inputClass} />
         </div>
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="mt-6 w-full rounded-lg bg-blue-600 px-4 py-3 font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
+        className="mt-6 w-full rounded bg-amber-500 px-4 py-3.5 font-semibold text-gray-950 transition-all hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] disabled:opacity-50"
       >
         {loading ? '送出中...' : '送出詢價'}
       </button>

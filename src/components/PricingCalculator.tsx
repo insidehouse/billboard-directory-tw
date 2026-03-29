@@ -52,6 +52,9 @@ const DURATION_DISCOUNTS: Record<string, number> = {
   '12': 0.85,
 };
 
+const selectClass =
+  'mt-1 block w-full rounded border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-gray-200 outline-none transition focus:border-amber-500/50';
+
 export default function PricingCalculator() {
   const [type, setType] = useState('wall');
   const [city, setCity] = useState('taipei');
@@ -77,18 +80,14 @@ export default function PricingCalculator() {
   const fmt = (n: number) => `NT$${n.toLocaleString('en-US')}`;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6">
-      <h3 className="text-lg font-semibold text-gray-900">戶外廣告費用計算機</h3>
+    <div>
+      <h3 className="text-lg font-semibold text-white">戶外廣告費用計算機</h3>
       <p className="mt-1 text-sm text-gray-500">估算你的廣告看板預算</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700">看板類型</label>
-          <select
-            value={type}
-            onChange={(e) => setType(e.target.value)}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          >
+          <label className="block text-sm font-medium text-gray-400">看板類型</label>
+          <select value={type} onChange={(e) => setType(e.target.value)} className={selectClass}>
             {Object.entries(TYPE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
             ))}
@@ -96,12 +95,8 @@ export default function PricingCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700">城市</label>
-          <select
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          >
+          <label className="block text-sm font-medium text-gray-400">城市</label>
+          <select value={city} onChange={(e) => setCity(e.target.value)} className={selectClass}>
             {Object.entries(CITY_LABELS).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
             ))}
@@ -109,12 +104,8 @@ export default function PricingCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700">刊登時長</label>
-          <select
-            value={duration}
-            onChange={(e) => setDuration(e.target.value)}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
-          >
+          <label className="block text-sm font-medium text-gray-400">刊登時長</label>
+          <select value={duration} onChange={(e) => setDuration(e.target.value)} className={selectClass}>
             <option value="1">1 個月</option>
             <option value="3">3 個月</option>
             <option value="6">6 個月</option>
@@ -124,35 +115,35 @@ export default function PricingCalculator() {
       </div>
 
       {estimate && (
-        <div className="mt-6 rounded-lg bg-blue-50 p-5">
+        <div className="mt-6 rounded border border-amber-500/20 bg-amber-500/[0.05] p-5">
           <div className="text-center">
-            <p className="text-sm text-gray-500">預估月租費用</p>
-            <p className="mt-1 text-2xl font-bold text-blue-600">
+            <p className="text-xs uppercase tracking-widest text-gray-500">預估月租費用</p>
+            <p className="mt-2 font-['Bebas_Neue'] text-3xl tracking-wide text-amber-400">
               {fmt(estimate.monthlyMin)} – {fmt(estimate.monthlyMax)}
             </p>
             {estimate.discount > 0 && (
-              <p className="mt-1 text-xs text-green-600">長期合約優惠 {estimate.discount}% off</p>
+              <p className="mt-1 text-xs text-emerald-400">長期合約優惠 {estimate.discount}% off</p>
             )}
           </div>
 
-          <div className="mt-4 border-t border-blue-100 pt-4 text-center">
-            <p className="text-sm text-gray-500">預估總費用（{duration} 個月）</p>
-            <p className="mt-1 text-lg font-semibold text-gray-900">
+          <div className="mt-4 border-t border-white/5 pt-4 text-center">
+            <p className="text-xs uppercase tracking-widest text-gray-500">預估總費用（{duration} 個月）</p>
+            <p className="mt-2 text-lg font-semibold text-gray-200">
               {fmt(estimate.totalMin)} – {fmt(estimate.totalMax)}
             </p>
           </div>
         </div>
       )}
 
-      <p className="mt-4 text-xs text-gray-400">
+      <p className="mt-4 text-xs text-gray-600">
         以上為參考估算，實際費用依版位地段、尺寸、流量等因素而異。
       </p>
 
       <a
         href="/billboards/"
-        className="mt-4 block rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700"
+        className="mt-4 block rounded bg-amber-500 px-4 py-2.5 text-center text-sm font-semibold text-gray-950 transition-all hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)]"
       >
-        瀏覽實際版位與報價 →
+        瀏覽實際版位與報價
       </a>
     </div>
   );

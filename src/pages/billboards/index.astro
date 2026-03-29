@@ -31,39 +31,45 @@ const schema = {
 >
   <Header slot="header" />
 
-  <section class="bg-white px-4 py-8">
+  <section class="border-b border-white/5 bg-surface-900 px-4 py-10">
     <div class="mx-auto max-w-6xl">
-      <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">廣告看板目錄</h1>
-      <p class="mt-2 text-gray-500">共 <span id="count">{allBillboards.length}</span> 個版位</p>
+      <nav class="mb-4 text-sm text-gray-600">
+        <a href="/" class="transition hover:text-accent-400">首頁</a>
+        <span class="mx-1.5 text-gray-700">/</span>
+        <span class="text-gray-400">看板目錄</span>
+      </nav>
+
+      <h1 class="font-display text-3xl tracking-wide text-white md:text-4xl">廣告看板目錄</h1>
+      <p class="mt-2 text-gray-500">共 <span id="count" class="text-accent-400 font-medium">{allBillboards.length}</span> 個版位</p>
 
       <div class="mt-6 flex flex-wrap gap-3">
-        <select id="filter-city" class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+        <select id="filter-city" class="rounded border border-white/10 bg-surface-800 px-4 py-2.5 text-sm text-gray-300 outline-none transition focus:border-accent-500/50">
           <option value="">所有城市</option>
           {cities.map(({ name, slug }) => (
             <option value={slug}>{name}</option>
           ))}
         </select>
 
-        <select id="filter-type" class="rounded-lg border border-gray-300 px-3 py-2 text-sm">
+        <select id="filter-type" class="rounded border border-white/10 bg-surface-800 px-4 py-2.5 text-sm text-gray-300 outline-none transition focus:border-accent-500/50">
           <option value="">所有類型</option>
           {types.map((type: BillboardType) => (
             <option value={type}>{getBillboardTypeLabel(type)}</option>
           ))}
         </select>
 
-        <button id="reset-btn" class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-500 hover:bg-gray-50">
+        <button id="reset-btn" class="rounded border border-white/10 bg-surface-800 px-4 py-2.5 text-sm text-gray-500 transition hover:border-white/20 hover:text-gray-300">
           重置篩選
         </button>
       </div>
     </div>
   </section>
 
-  <section class="px-4 pb-12">
+  <section class="px-4 py-12">
     <div class="mx-auto max-w-6xl">
       <div id="billboard-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {allBillboards.map((b) => <BillboardCard billboard={b} />)}
       </div>
-      <p id="no-results" class="hidden py-12 text-center text-gray-400">沒有符合條件的版位</p>
+      <p id="no-results" class="hidden py-16 text-center text-gray-600">沒有符合條件的版位</p>
     </div>
   </section>
 
@@ -104,7 +110,6 @@ const schema = {
     applyFilters();
   });
 
-  // Handle URL params
   const params = new URLSearchParams(window.location.search);
   const typeParam = params.get('type');
   if (typeParam && typeSelect) {
