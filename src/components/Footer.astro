@@ -1,0 +1,35 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="mt-16 border-t border-gray-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <h3 class="text-lg font-bold text-gray-900">AdBoard.tw</h3>
+        <p class="mt-2 text-sm text-gray-500">
+          台灣最完整的戶外廣告看板版位資料庫。透明價格、地圖瀏覽、一鍵詢價。
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-gray-900">快速連結</h4>
+        <ul class="mt-2 space-y-1 text-sm text-gray-500">
+          <li><a href="/billboards/" class="hover:text-primary-600">看板目錄</a></li>
+          <li><a href="/pricing-guide/" class="hover:text-primary-600">費用指南</a></li>
+          <li><a href="/about/" class="hover:text-primary-600">關於我們</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-gray-900">聯繫我們</h4>
+        <p class="mt-2 text-sm text-gray-500">
+          看板主免費登錄版位，讓廣告主找到你。
+        </p>
+        <a href="/about/#contact" class="mt-2 inline-block text-sm font-medium text-primary-600 hover:text-primary-700">
+          免費登錄 →
+        </a>
+      </div>
+    </div>
+    <div class="mt-8 border-t border-gray-100 pt-6 text-center text-xs text-gray-400">
+      <p>&copy; {year} AdBoard.tw — 台灣戶外廣告版位資料庫。本站為第三方資訊平台，不代表任何廣告業者立場。</p>
+    </div>
+  </div>
+</footer>

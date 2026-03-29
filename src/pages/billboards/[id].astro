@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BillboardCard from '../../components/BillboardCard.astro';
+import InquiryForm from '../../components/InquiryForm';
+import billboards from '../../data/billboards.json';
+import cityContentData from '../../data/city-content.json';
+import { formatPrice, formatDimensions, formatArea, getBillboardTypeLabel, getAvailabilityLabel, getUniqueCities } from '../../lib/utils';
+import type { Billboard } from '../../lib/schema';
+
+const allBillboards = billboards as Billboard[];
+const allCities = getUniqueCities(allBillboards);
+const citySlugs = new Set(allBillboards.map((b) => b.city_slug));
+
+export function getStaticPaths() {
+  const data = billboards as Billboard[];
+  const citySlugs = [...new Set(data.map((b) => b.city_slug))];
+
+  const cityPaths = citySlugs.map((slug) => ({
+    params: { id: slug },
+    props: { isCity: true },
+  }));
+
+  const billboardPaths = data.map((b) => ({
+    params: { id: b.id },
+    props: { isCity: false },
+  }));
+
+  return [...cityPaths, ...billboardPaths];
+}
+
+const { id } = Astro.params;
+const { isCity } = Astro.props;
+
+const cityContent = cityContentData as Record<string, { name: string; title?: string; description?: string; highlights?: string[]; faq?: Array<{ q: string; a: string }> }>;
+
+if (isCity) {
+  // City page
+  var city = cityContent[id!];
+  var cityBillboards = allBillboards.filter((b) => b.city_slug === id);
+  var cityName = city?.name ?? id;
+  var pageTitle = city?.title ?? `${cityName}廣告看板出租 - AdBoard.tw`;
+  var pageDescription = city?.description ?? `${cityName}戶外廣告看板版位資料庫`;
+  var citySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${cityName}廣告看板`,
+    numberOfItems: cityBillboards.length,
+    itemListElement: cityBillboards.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://adboard.tw/billboards/${b.id}/`,
+      name: b.name,
+    })),
+  };
+} else {
+  // Billboard detail page
+  var billboard = allBillboards.find((b) => b.id === id)!;
+  var related = allBillboards.filter((b) => b.city_slug === billboard.city_slug && b.id !== billboard.id).slice(0, 3);
+  var detailSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: billboard.name,
+    description: `${billboard.city}${billboard.district} ${getBillboardTypeLabel(billboard.type)}`,
+    offers: billboard.price_min ? {
+      '@type': 'Offer',
+      priceCurrency: 'TWD',
+      price: billboard.price_min,
+      availability: billboard.availability === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    } : undefined,
+  };
+}
+---
+{isCity ? (
+  <BaseLayout title={pageTitle!} description={pageDescription} schema={citySchema}>
+    <Header slot="header" />
+
+    <section class="bg-white px-4 py-8">
+      <div class="mx-auto max-w-6xl">
+        <nav class="mb-4 text-sm text-gray-400">
+          <a href="/" class="hover:text-primary-600">首頁</a>
+          <span class="mx-1">/</span>
+          <a href="/billboards/" class="hover:text-primary-600">看板目錄</a>
+          <span class="mx-1">/</span>
+          <span class="text-gray-600">{cityName}</span>
+        </nav>
+
+        <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">{cityName}廣告看板出租</h1>
+        {city?.description && <p class="mt-3 text-gray-600">{city.description}</p>}
+
+        {city?.highlights && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {city.highlights.map((h: string) => (
+              <span class="rounded-full bg-primary-50 px-3 py-1 text-sm text-primary-700">{h}</span>
+            ))}
+          </div>
+        )}
+
+        <p class="mt-4 text-sm text-gray-500">共 {cityBillboards!.length} 個版位</p>
+      </div>
+    </section>
+
+    <section class="px-4 pb-12">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {cityBillboards!.map((b) => <BillboardCard billboard={b} />)}
+        </div>
+      </div>
+    </section>
+
+    {city?.faq && city.faq.length > 0 && (
+      <section class="bg-white px-4 py-12">
+        <div class="mx-auto max-w-3xl">
+          <h2 class="text-xl font-bold text-gray-900">常見問題</h2>
+          <dl class="mt-6 space-y-6">
+            {city.faq.map(({ q, a }: { q: string; a: string }) => (
+              <div>
+                <dt class="font-semibold text-gray-900">{q}</dt>
+                <dd class="mt-1 text-gray-600">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
+    <section class="px-4 py-8">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="text-lg font-bold text-gray-900">其他城市</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+          {allCities.filter((c) => c.slug !== id).map(({ name, slug }) => (
+            <a href={`/billboards/${slug}/`} class="rounded-lg border border-gray-200 px-4 py-2 text-sm text-gray-600 transition hover:border-primary-300 hover:text-primary-600">
+              {name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Footer slot="footer" />
+  </BaseLayout>
+) : (
+  <BaseLayout
+    title={`${billboard!.name} | ${billboard!.city}廣告看板 - AdBoard.tw`}
+    description={`${billboard!.city}${billboard!.district} ${getBillboardTypeLabel(billboard!.type)}，${formatPrice(billboard!.price_min, billboard!.price_max, billboard!.price_unit)}`}
+    schema={detailSchema}
+  >
+    <Header slot="header" />
+
+    <section class="bg-white px-4 py-8">
+      <div class="mx-auto max-w-4xl">
+        <nav class="mb-4 text-sm text-gray-400">
+          <a href="/" class="hover:text-primary-600">首頁</a>
+          <span class="mx-1">/</span>
+          <a href="/billboards/" class="hover:text-primary-600">看板目錄</a>
+          <span class="mx-1">/</span>
+          <a href={`/billboards/${billboard!.city_slug}/`} class="hover:text-primary-600">{billboard!.city}</a>
+          <span class="mx-1">/</span>
+          <span class="text-gray-600">{billboard!.name}</span>
+        </nav>
+
+        <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">{billboard!.name}</h1>
+
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <span class="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700">
+            {getBillboardTypeLabel(billboard!.type)}
+          </span>
+          {billboard!.availability && (
+            <span class:list={[
+              'rounded-full px-3 py-1 text-sm font-medium',
+              billboard!.availability === 'available' ? 'bg-green-50 text-green-700' : billboard!.availability === 'occupied' ? 'bg-red-50 text-red-700' : 'bg-gray-100 text-gray-600',
+            ]}>
+              {getAvailabilityLabel(billboard!.availability)}
+            </span>
+          )}
+        </div>
+
+        <div class="mt-6 rounded-lg border border-gray-200 p-6">
+          <p class="text-3xl font-bold text-primary-600">
+            {formatPrice(billboard!.price_min, billboard!.price_max, billboard!.price_unit)}
+          </p>
+        </div>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold text-gray-900">版位資訊</h2>
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <dt class="text-gray-500">地址</dt>
+                <dd class="text-gray-900">{billboard!.address}</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-gray-500">城市</dt>
+                <dd class="text-gray-900">{billboard!.city} {billboard!.district}</dd>
+              </div>
+              {billboard!.width_m && billboard!.height_m && (
+                <div class="flex justify-between">
+                  <dt class="text-gray-500">尺寸</dt>
+                  <dd class="text-gray-900">{formatDimensions(billboard!.width_m, billboard!.height_m)}</dd>
+                </div>
+              )}
+              {billboard!.width_m && billboard!.height_m && (
+                <div class="flex justify-between">
+                  <dt class="text-gray-500">面積</dt>
+                  <dd class="text-gray-900">{formatArea(billboard!.width_m, billboard!.height_m)}</dd>
+                </div>
+              )}
+              {billboard!.material && (
+                <div class="flex justify-between">
+                  <dt class="text-gray-500">材質</dt>
+                  <dd class="text-gray-900">{billboard!.material}</dd>
+                </div>
+              )}
+              {billboard!.illumination && (
+                <div class="flex justify-between">
+                  <dt class="text-gray-500">照明</dt>
+                  <dd class="text-gray-900">{billboard!.illumination}</dd>
+                </div>
+              )}
+              {billboard!.daily_traffic && (
+                <div class="flex justify-between">
+                  <dt class="text-gray-500">日流量</dt>
+                  <dd class="text-gray-900">{billboard!.daily_traffic.toLocaleString()} 人次</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold text-gray-900">聯絡方式</h2>
+            {billboard!.owner_name && <p class="text-sm text-gray-600">業者：{billboard!.owner_name}</p>}
+            {billboard!.owner_phone && (
+              <a href={`tel:${billboard!.owner_phone}`} class="block rounded-lg bg-primary-600 px-4 py-3 text-center font-medium text-white transition hover:bg-primary-700">
+                撥打電話：{billboard!.owner_phone}
+              </a>
+            )}
+            {billboard!.owner_line && (
+              <p class="text-sm text-gray-500">LINE: {billboard!.owner_line}</p>
+            )}
+            {billboard!.google_maps_url && (
+              <a href={billboard!.google_maps_url} target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-gray-300 px-4 py-3 text-center text-sm font-medium text-gray-600 transition hover:bg-gray-50">
+                在 Google Maps 上查看
+              </a>
+            )}
+          </div>
+        </div>
+
+        {billboard!.notes && (
+          <div class="mt-6">
+            <h2 class="text-lg font-semibold text-gray-900">備註</h2>
+            <p class="mt-2 text-gray-600">{billboard!.notes}</p>
+          </div>
+        )}
+
+        <div class="mt-8">
+          <InquiryForm client:visible billboardId={billboard!.id} billboardName={billboard!.name} />
+        </div>
+
+        {billboard!.last_verified && (
+          <p class="mt-4 text-xs text-gray-400">資料最後驗證：{billboard!.last_verified}</p>
+        )}
+      </div>
+    </section>
+
+    {related!.length > 0 && (
+      <section class="bg-gray-50 px-4 py-12">
+        <div class="mx-auto max-w-6xl">
+          <h2 class="text-xl font-bold text-gray-900">同地區其他版位</h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {related!.map((b) => <BillboardCard billboard={b} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Footer slot="footer" />
+  </BaseLayout>
+)}

@@ -1,0 +1,68 @@
+---
+import { formatPrice, formatDimensions, getBillboardTypeLabel, getAvailabilityLabel } from '../lib/utils';
+import type { Billboard } from '../lib/schema';
+
+interface Props {
+  billboard: Billboard;
+}
+
+const { billboard: b } = Astro.props;
+const typeLabel = getBillboardTypeLabel(b.type);
+const priceLabel = formatPrice(b.price_min, b.price_max, b.price_unit);
+const dimLabel = formatDimensions(b.width_m, b.height_m);
+const availLabel = b.availability ? getAvailabilityLabel(b.availability) : '';
+const availColor = b.availability === 'available' ? 'bg-green-50 text-green-700' : b.availability === 'occupied' ? 'bg-red-50 text-red-700' : 'bg-gray-50 text-gray-600';
+---
+<article
+  class="rounded-lg border border-gray-200 bg-white p-5 transition-shadow hover:shadow-md"
+  data-city={b.city_slug}
+  data-type={b.type}
+>
+  <div class="flex items-start justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <a href={`/billboards/${b.id}/`} class="group">
+        <h3 class="truncate text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+          {b.name}
+        </h3>
+      </a>
+      <p class="mt-1 text-sm text-gray-500">
+        {b.city} {b.district} · {typeLabel}
+      </p>
+    </div>
+    {availLabel && (
+      <span class:list={['inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium', availColor]}>
+        {availLabel}
+      </span>
+    )}
+  </div>
+
+  <div class="mt-3 flex flex-wrap gap-2">
+    <span class="inline-flex items-center rounded bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
+      {typeLabel}
+    </span>
+    {dimLabel && (
+      <span class="inline-flex items-center rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+        {dimLabel}
+      </span>
+    )}
+    {b.daily_traffic && (
+      <span class="inline-flex items-center rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+        日流量 {b.daily_traffic.toLocaleString()}
+      </span>
+    )}
+  </div>
+
+  <div class="mt-3 flex items-center justify-between">
+    <span class="text-lg font-bold text-primary-600">{priceLabel}</span>
+    <a
+      href={`/billboards/${b.id}/`}
+      class="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-primary-700"
+    >
+      查看詳情
+    </a>
+  </div>
+
+  {b.address && (
+    <p class="mt-2 truncate text-xs text-gray-400">{b.address}</p>
+  )}
+</article>
